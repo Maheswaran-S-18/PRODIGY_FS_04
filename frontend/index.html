@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatWave - Real-Time Chat</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="auth-container" id="authContainer">
+        <div class="auth-card">
+            <h1>ChatWave</h1>
+            <p>Connect and chat instantly</p>
+
+            <div class="auth-tabs">
+                <button id="loginTab" class="active">Login</button>
+                <button id="registerTab">Register</button>
+            </div>
+
+            <form id="authForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" id="authButton">Login</button>
+            </form>
+
+            <p id="authMessage"></p>
+        </div>
+    </div>
+
+    <div class="chat-container hidden" id="chatContainer">
+
+        <header class="chat-header">
+            <div>
+                <h2>ChatWave</h2>
+                <p>Real-Time Messaging</p>
+            </div>
+            <div class="user-info">
+                <span id="currentUsername"></span>
+                <button id="logoutButton">Logout</button>
+            </div>
+        </header>
+
+        <main class="chat-main">
+
+            <aside class="sidebar">
+                <h3>Chat Rooms</h3>
+                <button class="room-button active" data-room="general">General</button>
+                <button class="room-button" data-room="technology">Technology</button>
+                <button class="room-button" data-room="gaming">Gaming</button>
+                <button class="room-button" data-room="education">Education</button>
+            </aside>
+
+            <section class="chat-section">
+                <div class="room-header">
+                    <h3 id="roomTitle"># General</h3>
+                    <span>Group Chat</span>
+                </div>
+
+                <div class="messages" id="messages">
+                    <div class="welcome-message">
+                        Welcome to ChatWave! Start a conversation.
+                    </div>
+                </div>
+
+                <form class="message-form" id="messageForm">
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Type your message..."
+                        maxlength="2000"
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit">Send</button>
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
